@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RunToSolve base plate uplift viewers</title>
+<title>RunToSolve base plate uplift test viewers</title>
 <style>
  body{font-family:Helvetica,Arial,sans-serif;max-width:860px;margin:40px auto;padding:0 16px;color:#222;line-height:1.45}
  h1{font-size:1.6em} h2{font-size:1.15em;margin-top:1.8em} a{color:#0b5cad} .meta{color:#666;font-size:.9em}
  li{margin:.5em 0} code{background:#f2f2f2;padding:1px 4px;border-radius:3px}
 </style></head><body>
-<h1>Base plate uplift on a slab on grade: interactive viewers</h1>
+<h1>Base plate uplift tests on a slab on grade: interactive analysis viewers</h1>
+<p>Each page is a simulated unconfined tension test in the manner of ACI 355.2 / ASTM E488: the column stub is pulled straight up, the base plate pries on the slab, the anchors load the concrete, and the slab is held down only on a ring well outside the expected breakout cone so that the concrete can fail freely. The models follow the four base plate types in the Simpson Anchor Designer calculations.</p>
 <p class="meta">RunToSolve · concrete as a lattice discrete particle model (<a href="https://github.com/runtosolve/LDPM.jl">LDPM.jl</a>), base plate, column stub and anchors as elastic-plastic solid elements (<a href="https://github.com/runtosolve/SolidFiniteElement.jl">SolidFiniteElement.jl</a>), steel-to-concrete contact and anchor bond with <a href="https://github.com/runtosolve/SteelConcreteBond.jl">SteelConcreteBond.jl</a>, rendered with <a href="https://github.com/runtosolve/ShowMeFEA.jl">ShowMeFEA.jl</a> (WGLMakie.jl and Bonito.jl). Each page downloads about 70 MB of results on first load and then runs in the browser.</p>
 <p>Drag to orbit, scroll to zoom, right-drag to pan. The slider steps through the analysis; Play animates it. The charts give the uplift load against the column top and anchor head displacements, and the split of the uplift between the anchor nuts bearing on the plate and the plate bearing on the slab (prying). Crack lines are drawn where the concrete facets have opened.</p>
 
 <h2>Type 2: 8 × 5 × 3/8 in plate, two 5/8 in anchors at 6 in</h2>
 <ul>
- <li><a href="type2/">Base plate uplift on an LDPM slab: type 2</a> (70 MB) — 2 × C3x4.1 column stub pulled up at a constant rate, anchors modelled as headed studs with h<sub>ef</sub> = 3.39 in and a nut on the plate, slab 24 × 24 × 6.84 in supported on a 1 in wide ring outside 2 h<sub>ef</sub> from the anchors (ASTM E488 style unrestrained breakout). The uplift peaks at 22.5 kip at 2.7 mm of column displacement and drops with a concrete breakout cone; the anchor nuts carry about 37 kip at the peak against 15 kip of plate bearing, so prying is large.</li>
+ <li><a href="type2/">Base plate uplift test (ACI 355.2 unconfined tension): type 2</a> (70 MB) — 2 × C3x4.1 column stub pulled up at a constant rate, anchors modelled as headed studs with h<sub>ef</sub> = 3.39 in and a nut on the plate, slab 24 × 24 × 6.84 in supported on a 1 in wide ring outside 2 h<sub>ef</sub> from the anchors (ASTM E488 style unrestrained breakout). The uplift peaks at 22.5 kip at 2.7 mm of column displacement and drops with a concrete breakout cone; the anchor nuts carry about 37 kip at the peak against 15 kip of plate bearing, so prying is large.</li>
 </ul>
 <p class="meta">Concrete: LDPM parameter set B (σ<sub>t</sub> = 2.0 MPa, σ<sub>s</sub> = 2.6 MPa), particles 12 to 20 mm. Steel: A36 plate and column (F<sub>y</sub> = 248 MPa), anchor rod F<sub>y</sub> = 586 MPa, linear hardening, no rod rupture cap. Explicit dynamic solution at 200 mm/s with mass-proportional damping; the slab weight is applied before the uplift. These are analysis results, not test data.</p>
 </body></html>
